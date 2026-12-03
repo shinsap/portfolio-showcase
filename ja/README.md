@@ -8,7 +8,7 @@
 
 [GitHub](https://github.com/shinsap) · [Nortelia](https://nortelia.co.jp/) · [English](../README.md)
 
-最終更新：2026-11-08
+最終更新：2026-12-03
 
 ## 代表プロジェクト
 
@@ -108,7 +108,7 @@ Hit & Lockでは、対象の機能追加に限り、事前に定めたテスト�
 公開中の小規模PWAとして、導入体験とlocal-first構成を試した案件です。Vercelが配信・デプロイ、Firebaseが同期、Dexie／IndexedDBが端末内保存を担います。
 
 - [電池あった？](projects/denchi-atta.md)：家庭の機器・電池情報の記録と共有。
-- [補聴器でんち帳](projects/denchichou.md)：利用者名での検索とスタッフ間共有、型番検索LPからの導線。
+- [補聴器でんち帳](projects/denchichou.md)：利用者ごとの電池記録とスタッフ間共有、型番検索LPからの導線。
 
 ## Webサイト・LP・計測基盤
 

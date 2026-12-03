@@ -8,7 +8,7 @@ I make decisions about scope, data handling, operating effort, and acceptance cr
 
 [GitHub](https://github.com/shinsap) · [Nortelia](https://nortelia.co.jp/) · [日本語](ja/README.md)
 
-Last updated: November 8, 2026
+Last updated: December 3, 2026
 
 ## Selected Projects
 
@@ -108,7 +108,7 @@ Hit & Lock also includes a scoped experiment in automatic merging and production
 Public small-scale PWAs exploring onboarding and local-first behavior. Vercel handles hosting/deployment, Firebase handles synchronization, and Dexie/IndexedDB stores records locally.
 
 - [Denchi Atta?](projects/denchi-atta.md): household battery records and sharing.
-- [Hearing Aid Denchichou](projects/denchichou.md): name lookup, staff sharing, and a model-search LP entry point.
+- [Hearing Aid Denchichou](projects/denchichou.md): per-client battery records, staff sharing, and a model-search LP entry point.
 
 ## Websites, Landing Pages, and Measurement
 

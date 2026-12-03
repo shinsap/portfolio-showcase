@@ -12,7 +12,7 @@ This is a public small-PWA experiment in focused workflows and local-first behav
 
 **Problem:** Care staff working at facilities or on home visits need to check the hearing-aid battery size for each resident before every battery replacement. The battery size varies by manufacturer and model, so staff have to look it up each time or rely on handwritten notes. When staff change shifts or new staff are assigned, the information is lost.
 
-**Solution:** A name-searchable PWA where staff register each resident's hearing-aid model and battery size once, then look it up instantly by name on any subsequent visit. A sync code allows multiple staff to share the same record set without accounts or login.
+**Solution:** A PWA where staff register each resident once with a nickname and battery size (or rechargeable), then check it in the client list and record each replacement to see when the next one is likely due. A dictionary searchable by model name helps identify the battery size. A sync code allows multiple staff to share the same record set without accounts or login.
 
 **Who this solves it for:** Care facility staff, home-visit care workers, and any team regularly managing hearing-aid batteries for multiple people.
 
@@ -39,12 +39,11 @@ This is a public small-PWA experiment in focused workflows and local-first behav
 - Dexie (IndexedDB)
 - Firebase Firestore
 - vite-plugin-pwa (Service Worker)
-- Tailwind CSS
 - Vercel
 
 ## LP Relationship
 
-The LP is not just a generic landing page. It allows users to search hearing-aid battery sizes by model number (covering 343 models across 13 domestic manufacturers), and then routes them toward the Hearing Aid Denchichou app for ongoing record management.
+The LP is not just a generic landing page. It allows users to search hearing-aid battery sizes by model number (covering 602 models across 13 manufacturers, including 215 rechargeable models shown as needing no battery change), and then routes them toward the Hearing Aid Denchichou app for ongoing record management.
 
 The LP functions as an SEO content tool targeting long-tail searches from care workers who know the model but not the battery size.
 
@@ -55,6 +54,7 @@ The LP functions as an SEO content tool targeting long-tail searches from care w
 - Offline/local-first thinking with IndexedDB + Firebase sync
 - LP-to-app service funnel design
 - SEO content strategy integrated into a service lead funnel
+- Maintenance of a 600+ model hearing-aid battery dictionary, with a source URL recorded for each of the 250 models added in v1.1.0
 
 ---
 
