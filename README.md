@@ -8,7 +8,7 @@ I make decisions about scope, data handling, operating effort, and acceptance cr
 
 [GitHub](https://github.com/shinsap) · [Nortelia](https://nortelia.co.jp/) · [日本語](ja/README.md)
 
-Last updated: December 3, 2026
+Last updated: December 11, 2026
 
 ## Selected Projects
 
@@ -96,7 +96,7 @@ Hit & Lock also includes a scoped experiment in automatic merging and production
 
 | Project | Focus |
 |---|---|
-| [Vulneramigo](projects/vulneramigo.md) | Public URL settings and included vulnerability advisories, with reports for managers and agencies; deployed-cache regression testing |
+| [Vulneramigo](projects/vulneramigo.md) | Public URL settings and included vulnerability advisories, with reports for managers and agencies; December 2026 security update (47 → 62 rules) with independent review and staged release; deployed-cache regression testing |
 | [Hokkaidoku](projects/hokkaidoku.md) | Worker-based puzzle generation, explanatory hints, offline support; public test version |
 | [Hit & Lock](projects/hit-and-lock.md) | TypeScript PWA, separated game/UI logic, unit/E2E tests, mobile layout improvement, AI workflow experiments |
 | [Pre-Outsourcing Navigator](projects/gaichu.md) | JSON-driven diagnosis; AI formats explanations, while diagnosis remains available without AI |

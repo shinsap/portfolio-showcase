@@ -16,7 +16,7 @@ herdrを開発作業環境として使い、Claude CodeとCodexを複数のペ�
 - [BQmenu](../projects/bq-menu.md)：PDF配信を要件に整合させ、部分的な削除失敗を診断して再試行まで確認。
 - [切り身重量合わせ](../projects/portion-weight-match.md)：反例からアルゴリズムを変更。静的レビューの診断もブラウザ実測で訂正。
 - [RepoBD](../projects/repobd.md)：配布パッケージを検証し、ローカル書き込み後にサーバー処理が不確定になるケースを設計。
-- [Vulneramigo](../projects/vulneramigo.md)：配信済みプレビューで更新失敗・オフライン利用・復旧を確認。
+- [Vulneramigo](../projects/vulneramigo.md)：配信済みプレビューで更新失敗・オフライン利用・復旧を確認。セキュリティ更新を、情報監視から独立レビュー、承認後の段階配信、本番確認まで実施。
 - [Hit & Lock](../projects/hit-and-lock.md)：事前条件を定めた範囲で自動マージと本番確認を行う別枠の実験。
 
 AIを実装・レビューに活用し、自分は課題、提供範囲、受け入れ条件と、修正・公開・停止の判断を担当します。

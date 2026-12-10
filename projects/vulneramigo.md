@@ -4,7 +4,32 @@
 
 Vulneramigo is a lightweight web app (PWA) that turns website security settings and vulnerability information for PHP, Node.js, Oracle Java SE, and Next.js into a report that both web agencies and their clients can understand. It is designed as a communication tool: it helps people who are not security specialists see what to improve and what to do next.
 
+Version checks are based on official advisories: from the version and configuration the user enters, Vulneramigo shows whether an included advisory may apply, the fixed version, and the action to take. It is a decision-support tool for a limited set of products, not a comprehensive vulnerability scanner.
+
 Vulneramigo is publicly available and running in production at https://vulneramigo.nortelia.co.jp/ (BETA).
+
+## December 2026 security update
+
+Released to production on 2026-12-11 ([announcement](https://nortelia.co.jp/news/2026-12-11-vulneramigo-php-node-security-update/), Japanese / English). The release added 15 newly published vulnerabilities and expanded the diagnostic rules from 47 to 62.
+
+| Product | Before | After |
+|---|---:|---:|
+| PHP | 3 | 14 |
+| Node.js | 11 | 15 |
+| Oracle Java SE | 7 | 7 |
+| Next.js | 26 | 26 |
+| Total | 47 | 62 |
+
+- **PHP:** 7 Critical and 4 High vulnerabilities, with fixed versions per release branch.
+- **Node.js:** 4 High vulnerabilities.
+- **Next.js:** CVE and external-database references updated for 7 existing advisories. This was a metadata update; the rule count and judgment logic did not change.
+- **Windows PHP builds (Brotli):** suppressed guidance that could point users to an outdated rebuild. When the bundled library cannot be confirmed from official information, the report asks users to check with their provider instead of reaching a conclusion. This is an interim measure; a permanent fix is pending.
+- **PHP 8.6:** not yet formally supported. The tool reports that it cannot reach a conclusion rather than treating 8.6 as safe.
+- Japanese / English / Spanish display and the existing URL check were preserved.
+
+**Quality checks:** TypeScript type check, Vitest (34 files / 837 tests), build, print-check (51 checks), 30 generated PDFs compared against expected scenarios, and an independent AI review that ended with 0 Critical / 0 High / 0 Medium findings. The release was verified on a Cloudflare preview, rolled out to 100% of production, and checked in production, with security headers, existing features, and the rollback procedure kept in place. Some items remain unverified, such as PDF saving from a real browser's print dialog and checks on physical smartphones.
+
+**How the release was run:** monitoring of official security information; cross-checking primary sources against external vulnerability databases (OSV, GHSA, CISA KEV); assessing impact and compatibility before implementation; tracking the work in GitHub Issues and PRs; implementation by Claude Code; independent read-only review by Codex, coordinated through herdr; staged delivery to Cloudflare Workers after my approval; recording security knowledge and response history in Obsidian; a release announcement on the company website; and syncing development and operating documents. AI handled implementation and review; scope, release approval, and the decision to ship were mine.
 
 ## Preview-deployment failure and recovery checks
 
@@ -19,7 +44,7 @@ Two regression tests failed on the old code. The change passed the then-current 
 **Solution:** Vulneramigo offers two checks that can be used on their own or combined into one report.
 
 - **URL check (BETA, non-intrusive):** The user enters the URL of a site they manage or have permission to check, and Vulneramigo reviews its publicly visible settings: HTTPS and the HTTP-to-HTTPS redirect, HTTP security headers, and email / DNS settings (SPF, DMARC, MX, CAA). Results are grouped into confirmed items, recommended improvements, and items that could not be confirmed, with plain-language explanations and improvement hints.
-- **Version check:** The user selects PHP, Node.js, Oracle Java SE, or Next.js and enters the version. Vulneramigo checks it against the advisories it includes (for Next.js, 26 GHSA advisories), based on official information, and shows related advisories, whether an update is needed, and where the official source can be found.
+- **Version check:** The user selects PHP, Node.js, Oracle Java SE, or Next.js and enters the version. Vulneramigo checks it against the advisories it includes (62 rules as of December 2026; for Next.js, 26 GHSA advisories), based on official information, and shows related advisories, whether an update is needed, and where the official source can be found.
 
 The scope is stated explicitly. The URL check is a simple review of publicly visible settings: it does not scan the inside of a site, does not identify PHP, Node.js, Java, or Next.js versions from a URL, and does not guarantee the security of the whole site. The version check covers only the advisories included in the tool and the versions the user enters; it does not cover every vulnerability. When the information is not enough to reach a conclusion, or official sources disagree, the report says so rather than presenting the result as safe.
 
@@ -46,7 +71,9 @@ The scope is stated explicitly. The URL check is a simple review of publicly vis
 
 - **Development:** Released / maintained (BETA)
 - **Release:** Publicly available at https://vulneramigo.nortelia.co.jp/
-- **Latest update (2026-11-08):** Added Next.js to the version check, an additional notice based on Oracle's official Security Alert, and a "Support the Developer" link; refined the explanatory text on the check screen
+- **Latest update (2026-12-11):** December 2026 security update for PHP and Node.js, plus Next.js CVE metadata updates (see above)
+- **Previous update (2026-11-08):** Added Next.js to the version check, an additional notice based on Oracle's official Security Alert, and a "Support the Developer" link; refined the explanatory text on the check screen
+- **Pending:** formal PHP 8.6 support and a permanent fix for the Windows PHP Brotli judgment
 - **Under consideration (timing undecided):** More URL-check items, improved display of environment information, more efficient management of security-information updates
 
 ## Role
@@ -58,6 +85,7 @@ The scope is stated explicitly. The URL check is a simple review of publicly vis
 - Non-intrusive URL check design and implementation, with results grouped as confirmed / recommended / unconfirmed
 - Browser-based PWA implementation
 - Curation of the included advisory data from official vendor information
+- Ongoing security operations: monitoring advisories, deciding what to include, approving releases, and announcing updates
 
 ## Stack
 
@@ -76,6 +104,7 @@ The scope is stated explicitly. The URL check is a simple review of publicly vis
 - Privacy-conscious design that distinguishes browser-only processing from what is sent to the server
 - Separating observed, estimated, and unavailable data to make clear what can and cannot be concluded
 - Multilingual product design for domestic and international users
+- Running a security product after launch: advisory monitoring, source verification, independent review, staged release, and rollback readiness
 
 ---
 

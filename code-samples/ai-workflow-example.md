@@ -16,7 +16,7 @@ I use herdr as my development workspace, running Claude Code and Codex in multip
 - [BQmenu](../projects/bq-menu.md): align PDF delivery with requirements; diagnose a partial deletion failure and verify retries.
 - [Portion Weight Match](../projects/portion-weight-match.md): replace an algorithm after counterexamples; overturn a static-review diagnosis with browser evidence.
 - [RepoBD](../projects/repobd.md): test the published package and handle uncertain remote consumption after a local write.
-- [Vulneramigo](../projects/vulneramigo.md): verify offline/update recovery on a deployed preview.
+- [Vulneramigo](../projects/vulneramigo.md): verify offline/update recovery on a deployed preview; run a security update from advisory monitoring through independent review, approved staged release, and production checks.
 - [Hit & Lock](../projects/hit-and-lock.md): a separately scoped experiment allowed automated merging and production checks under predefined conditions.
 
 AI supplies implementation and review capacity. I own problem definition, product scope, acceptance decisions, and the decision to accept, fix, defer, or stop.
