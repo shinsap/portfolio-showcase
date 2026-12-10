@@ -8,7 +8,7 @@
 
 [GitHub](https://github.com/shinsap) · [Nortelia](https://nortelia.co.jp/) · [English](../README.md)
 
-最終更新：2026-12-03
+最終更新：2026-12-11
 
 ## 代表プロジェクト
 
@@ -96,7 +96,7 @@ Hit & Lockでは、対象の機能追加に限り、事前に定めたテスト�
 
 | 案件 | 内容・技術的な特徴 |
 |---|---|
-| [Vulneramigo](projects/vulneramigo.md) | URLの公開設定と収録済み脆弱性情報を確認。非技術者と制作会社双方へレポートを提供。実配信で発見したキャッシュ不具合の回帰テストも実施 |
+| [Vulneramigo](projects/vulneramigo.md) | URLの公開設定と収録済み脆弱性情報を確認。非技術者と制作会社双方へレポートを提供。2026年12月のセキュリティ更新（診断ルール47→62件）を独立レビュー・段階配信で公開。実配信で発見したキャッシュ不具合の回帰テストも実施 |
 | [Hokkaidoku](projects/hokkaidoku.md) | Web Workerによる問題生成、理由付きヒント、オフライン対応。テスト版公開中 |
 | [Hit & Lock](projects/hit-and-lock.md) | TypeScript製PWA。ゲームロジックとUIの分離、単体・E2Eテスト、モバイル表示改善、AI開発運用の実験 |
 | [外注前ナビ](projects/gaichu.md) | JSONルールで診断し、生成AIは説明の整形に限定。AI停止時にも診断は継続 |
