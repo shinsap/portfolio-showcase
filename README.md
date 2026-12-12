@@ -31,9 +31,10 @@ An NFC/QR emergency pet-care service combining authentication, pet records, paym
 
 - **Design:** shared and species-specific data, an owner-only preview before purchase, and server-side plan validation.
 - **Change and improvement:** preserved issued-card URLs through rebranding. Separated optional attribution metadata from purchase-critical fields so malformed analytics data would not block checkout.
+- **Admin console:** moved operational work, in stages, to an admin console with dedicated accounts, multi-factor authentication, two permission levels, and an operation log. The related terms update was announced through advance publication and individual emails to existing customers.
 - **My role:** concept, requirements and purchase flow, AI development coordination, authorization/purchase checks, and ongoing operation.
 
-**Status:** public and operating. Deployment evidence for the attribution fix is distinguished in the case study.
+**Status:** public and operating. Card revocation in the admin console is not yet enabled in production. Deployment evidence for the attribution fix is distinguished in the case study.
 **Stack:** React / TypeScript / Supabase / Stripe / Cloudflare
 
 [Case study](projects/rescuecat-v4.md) · [Product site](https://rescuepet.jp/)

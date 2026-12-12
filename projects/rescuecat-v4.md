@@ -40,6 +40,53 @@ The service originally launched as a cat-only product ("Rescue Cat Card"). In mi
 - New primary domain: `rescuepet.jp` / `app.rescuepet.jp` for the rebranded product and all new card purchases.
 - The legacy `app.rescuecat.jp` domain is intentionally kept permanently alive for physical-card compatibility: cards already printed and shipped before the rebrand have NFC/QR codes hard-coded to that URL, and reprinting/reissuing them was not an option. New `/public/*` scan links resolve through the domain the card itself was issued against, so old cards keep working without any customer action.
 
+## Admin Console (November–December 2026)
+
+### Background
+
+Operational work such as changing order status used to be done directly in the database dashboard. That made it hard to trace who changed what and when, and an operator mistake went straight into customer data. I added an operator-only admin console inside the existing app and moved that work to screen operations with permission checks and an operation log.
+
+### Staged rollout
+
+To avoid disrupting the live service, the console was introduced in three stages. Each stage passed acceptance testing in staging before it reached production.
+
+| Stage | Scope | Status |
+|---|---|---|
+| 1 | Admin authentication, roles, and operation-log foundation; read-only views of orders, cards, and notifications | In production (December 2026) |
+| 2 | Fulfillment work (confirming and correcting shipping addresses, starting production, marking shipped, reverting a step) | In production (December 2026) |
+| 3 | Revoking lost or damaged cards | Implemented and verified end to end in staging. Production enablement will be decided separately after the revised terms take effect |
+
+The console was also localized into Japanese, replacing internal values with labels operators can read.
+
+### Expanded capabilities
+
+- Orders, cards, notifications, and the operation log can now be reviewed in the console.
+- Each fulfillment step can be performed from the screen, and the result is reflected in both card and order status.
+- High-impact operations, such as correcting a shipping address or reverting a step, require a selected reason.
+- A procedure to revoke a lost or damaged card and lead into reissue is ready (not yet enabled in production).
+
+### Security hardening
+
+- Admins use dedicated accounts separate from customer accounts, and multi-factor authentication is required.
+- Permissions are split into two levels; high-impact operations are limited to the higher level.
+- Authorization is decided on the server, not in the UI. Altering what the screen shows cannot run an operation outside the admin's permissions.
+- Admin operations are logged automatically, including those rejected for insufficient permissions. The log contains no personal or medical information.
+- List views show only the minimum personal information; details appear only on individual screens.
+- There is no operation that immediately takes down a public page or deletes data; the design keeps a notice period.
+- Rejection of non-admin and insufficient-permission access was verified in staging, and rejection of access before multi-factor authentication was also verified in production.
+
+### Customer notice
+
+Introducing card revocation meant revising how lost, damaged, and reissued cards are handled. The revision was announced to customers as an update to the terms and related policies to strengthen personal-data protection.
+
+- The revised content was published in advance on a notice page on the LP, and advance notices were added to five related pages, including the terms of service, privacy policy, and FAQ (revision published December 9, 2026; effective December 24, 2026).
+- Every existing customer was notified by individual email, and delivery of all messages was confirmed. The official text was checked with a test send first, then each email was sent to one recipient at a time (no CC or BCC). If sending stopped partway, the same customer would not receive a duplicate.
+- A 14-day notice period runs before the effective date; until the day before it, the current terms apply.
+
+### How it was run
+
+The approach to authentication, roles, and the operation log was documented as design decisions and approved before implementation. AI agents implemented the changes, and a separate AI reviewed them independently. I set the requirements and acceptance criteria and decided each production rollout and the customer notice. Each stage's production rollout was approved separately.
+
 ## Public URL
 
 - App: https://app.rescuepet.jp/ (new cards) / https://app.rescuecat.jp/ (legacy physical-card compatibility, `/public/*` only)
@@ -52,6 +99,7 @@ The service originally launched as a cat-only product ("Rescue Cat Card"). In mi
 - Frontend implementation
 - Supabase, Stripe, and Cloudflare architecture planning
 - Security review of the purchase/authorization flow before production rollout
+- Admin console requirements, staged rollout and production decisions, and the customer notice
 - GitHub repository and workflow maintenance
 - Staging/test operation design
 
@@ -103,6 +151,7 @@ A dedicated security review was also run on the purchase-flow branch before prod
 - Physical product + digital service end-to-end (NFC card → Stripe purchase → Supabase profile → scan display)
 - Designing a "try before you buy" flow for a product that is inherently hard to demo (a physical card tied to a real emergency use case)
 - AI-assisted implementation with human operational and security review
+- Moving operational work, in stages, to an admin console with permission checks and an operation log, and announcing the related terms update to customers in advance
 - Staging-oriented release discipline
 - Repository security hygiene
 - Practical handling of legacy URLs, old code, and service credentials during a brand migration
