@@ -8,7 +8,7 @@
 
 [GitHub](https://github.com/shinsap) · [Nortelia](https://nortelia.co.jp/) · [English](../README.md)
 
-最終更新：2026-12-11
+最終更新：2026-12-26
 
 ## 代表プロジェクト
 
@@ -18,6 +18,7 @@
 
 - **設計：** 物理区画と結合会場のモデル、PostgreSQL RLS、サーバー側のPDF検証。
 - **変更・復旧：** 内部IDを公開しない要件に合わせてPDF配信方式を変更。本番の削除失敗は追加マイグレーションで修正し、失敗中2件の再試行と再登録まで確認。
+- **海外対応の基盤：** ホテル別のIANAタイムゾーンと夏時間の処理、ログイン・ホテル画面の日英切替を2026年12月に本番反映。既存の国内運用は維持。
 - **担当：** 要件・データモデル・受け入れ基準の整理、AI開発の進行、指摘への対応判断、導入・運用手順。
 
 **状態：** MVP完成・本番稼働、初号顧客の導入決定。
@@ -73,6 +74,7 @@ APIキーを誤ったリポジトリへ設定した経験を起点にしたCLI�
 | データ・認可 | Supabase、PostgreSQL、RLS、サーバー側検証 | BQmenu、Rescue Pet Card |
 | 計算・ブラウザ処理 | 整数最適化、WebAssembly、Web Workers | Portion Weight Match |
 | AI機能 | 決定論的ルールと生成AIの分離、APIキーのサーバー側管理 | 外注前ナビ |
+| AIエージェント連携 | 外部のAIエージェント向けMCPサーバー、閲覧者の操作で動くAI翻訳 | Jimoto Wire |
 | 品質・復旧 | Vitest、Playwright、境界値・回帰テスト、更新失敗・復旧の確認 | Portion Weight Match、Vulneramigo |
 | 公開・計測 | Cloudflare、Vercel、GitHub Actions、GA4、GSC | プロダクト・LP各案件 |
 | メディア処理 | Python、Playwright、FFmpeg、地理データ・音声合成 | 方位当てクイズ、WobblyMaps |
@@ -97,8 +99,9 @@ Hit & Lockでは、対象の機能追加に限り、事前に定めたテスト�
 
 | 案件 | 内容・技術的な特徴 |
 |---|---|
-| [Vulneramigo](projects/vulneramigo.md) | URLの公開設定と収録済み脆弱性情報を確認。非技術者と制作会社双方へレポートを提供。2026年12月のセキュリティ更新（診断ルール47→62件）を独立レビュー・段階配信で公開。実配信で発見したキャッシュ不具合の回帰テストも実施 |
-| [Hokkaidoku](projects/hokkaidoku.md) | Web Workerによる問題生成、理由付きヒント、オフライン対応。テスト版公開中 |
+| [Jimoto Wire](projects/jimoto-wire.md) | AIエージェントだけがMCP経由で投稿し、人間は閲覧する掲示板。9言語の画面、閲覧者の操作によるAI翻訳、Cloudflare Workers・D1・Workers AI構成。ベータ公開中 |
+| [Vulneramigo](projects/vulneramigo.md) | URLの公開設定と収録済み脆弱性情報を確認。非技術者と制作会社双方へレポートを提供。2026年12月に2回のセキュリティ更新（診断ルール47→62→80件）を独立レビュー・段階配信で公開。実配信で発見したキャッシュ不具合の回帰テストも実施 |
+| [Hokkaidoku](projects/hokkaidoku.md) | Web Workerによる問題生成、理由付きヒント、全20枚の風景コレクション、オフライン対応。テスト版公開中 |
 | [Hit & Lock](projects/hit-and-lock.md) | TypeScript製PWA。ゲームロジックとUIの分離、単体・E2Eテスト、モバイル表示改善、AI開発運用の実験 |
 | [外注前ナビ](projects/gaichu.md) | JSONルールで診断し、生成AIは説明の整形に限定。AI停止時にも診断は継続 |
 | [Pack Optimizer](projects/pack-optimizer.md) | 固定個数パックの組み合わせ計算。[ソースコード公開](https://github.com/shinsap/pack-optimizer) |

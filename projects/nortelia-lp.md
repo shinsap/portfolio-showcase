@@ -44,7 +44,7 @@ Its structure is:
 - About
 - Contact
 
-Products presented on the English site include Hit & Lock, RepoBD, BQmenu, Portion Weight Match, Pack Optimizer, and Rescue Pet Card.
+Products presented on the English site include Jimoto Wire, Hokkaidoku, Hit & Lock, Vulneramigo, RepoBD, BQmenu, Portion Weight Match, Pack Optimizer, and Rescue Pet Card.
 
 The site explicitly distinguishes products with English-language access from products that currently use Japanese interfaces or operate for the Japanese market.
 
@@ -52,7 +52,7 @@ The site explicitly distinguishes products with English-language access from pro
 
 The English BQmenu page explains a real product-development path: an actual hotel request became the starting point for a reusable B2B SaaS rather than a one-off custom system.
 
-BQmenu has Japanese/English guest UI. This does not imply multilingual staff administration, PDF translation, or international deployment.
+BQmenu has Japanese/English guest, login, and hotel screens. This does not imply a multilingual operator console, PDF translation, or international deployment.
 
 ## Hit & Lock and AI-assisted Development
 

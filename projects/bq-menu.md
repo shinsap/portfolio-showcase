@@ -29,6 +29,8 @@ Requirements were translated into the following core system behavior:
 - One fixed QR code per physical venue, reused across banquets; combined-venue bookings display the same banquet through each included venue's existing QR rather than issuing a new one
 - Automatic guest-facing state transitions — before publication → active menu → ended — driven by the hotel's configured schedule, not a fixed universal offset
 - Banquet deletion with a confirmation step; changes are made by delete-and-re-register rather than in-place editing (see below)
+- Per-hotel IANA time zone, with banquets registered and shown in the hotel's local time
+- Login and hotel screens switchable between Japanese and English
 - Guest viewing with no app install and no account: scan the QR, view the PDF in the browser
 
 BQmenu intentionally does **not** provide: banquet reservation management, CRM, menu creation or PDF editing, translation, proofreading, allergy determination, or mobile ordering. The hotel prepares and owns the completed PDF; BQmenu controls where and when it is shown.
@@ -58,9 +60,23 @@ The starting point was a single-hotel demo. I defined the reusable hotel, venue,
 
 These are distinct cases: a requirements correction, a production recovery, and a deployment-script diagnosis. A similar unused billing function was corrected preventively; it is not presented as another production incident.
 
-Scope also evolved through operating decisions. Initial venue combinations cover actual hotel usage, while the model allows expansion. Guest UI supports Japanese and English; this does not mean automatic PDF translation, multilingual staff administration, or overseas billing.
+Scope also evolved through operating decisions. Initial venue combinations cover actual hotel usage, while the model allows expansion. Guest UI supports Japanese and English, and login and hotel screens followed in December 2026 (see below); this does not mean automatic PDF translation, a multilingual operator console, or overseas billing.
 
 Evidence: repository history, requirements and migration records, and the closed guest-language issue reviewed on November 8, 2026. I owned scope and acceptance decisions; implementation and technical review were AI-assisted.
+
+## International Groundwork (December 2026)
+
+Released to production on December 12, 2026. The goal was to make operation outside Japan technically possible while leaving existing domestic hotels unchanged.
+
+- **Time zone per hotel:** each hotel has an IANA time zone. Existing hotels stay on Asia/Tokyo and Japanese.
+- **Daylight saving time:** the offset is taken from the date of the event, not from today. A local time skipped by the spring change is rejected; a time that occurs twice in autumn must be chosen explicitly by staff.
+- **Responsibility split:** a server-side function converts local time to UTC and offers the candidates; the database independently checks the result at registration, so calling the API directly does not bypass it. Where the two disagree on time-zone rules, registration is refused.
+- **Dates follow the hotel:** billing month and deletion deadline are determined by the hotel's local date.
+- **Language:** login and hotel screens switch between Japanese and English. The operator console remains in Japanese, and registered names and PDF content are not translated.
+
+**Verification:** 826 automated tests, plus a comparison of the function and the database across 418 time zones for 2026–2031, in which 417 matched. Registration, PDF display, publication, and deletion were confirmed in production with synthetic data at a hotel on Japan time.
+
+**Not yet verified:** physical iPhone and Android devices, and production behavior in an overseas time zone, which is to be checked before the first overseas hotel is added. This is groundwork, not a claim of overseas customers.
 
 ## AI-Orchestrated Development
 
