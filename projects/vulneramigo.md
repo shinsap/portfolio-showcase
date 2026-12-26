@@ -8,7 +8,30 @@ Version checks are based on official advisories: from the version and configurat
 
 Vulneramigo is publicly available and running in production at https://vulneramigo.nortelia.co.jp/ (BETA).
 
-## December 2026 security update
+## December 2026 security updates
+
+Two updates were released in December 2026, taking the diagnostic rules from 47 to 62 and then to 80.
+
+### December 24 release (62 → 80 rules)
+
+Released to production on 2026-12-24 ([announcement](https://nortelia.co.jp/news/2026-12-24-vulneramigo-php-node-nextjs-security-update/), Japanese / English).
+
+| Product | Before | After |
+|---|---:|---:|
+| PHP | 14 | 22 |
+| Node.js | 15 | 16 |
+| Oracle Java SE | 7 | 7 |
+| Next.js | 26 | 35 |
+| Total | 62 | 80 |
+
+- **PHP:** 5 Critical and 3 High vulnerabilities published on December 17.
+- **Node.js:** 1 Critical vulnerability (CVE-2026-143945), which affects the 26.x line only.
+- **Next.js:** 5 High and 3 Moderate vulnerabilities published on December 15, plus CVE-2025-29927. The latter was published in March 2025 and was added because it was listed in the CISA catalog of known exploited vulnerabilities in December 2026.
+- **Conditions that remain after updating:** for two PHP vulnerabilities, official information lists conditions that can remain even on a fixed version. The report now asks about them and does not show "no action needed" until they are ruled out.
+
+**Quality checks:** 896 Vitest tests, type check, build, print-check (51 checks), and a comparison confirming that existing rules gave the same results as before. The independent AI review requested changes in the first round and passed in the second. The release was checked on a Cloudflare preview, rolled out to 100% of production, and checked there. PDF saving from a real browser and physical smartphones remain unverified.
+
+### December 11 release (47 → 62 rules)
 
 Released to production on 2026-12-11 ([announcement](https://nortelia.co.jp/news/2026-12-11-vulneramigo-php-node-security-update/), Japanese / English). The release added 15 newly published vulnerabilities and expanded the diagnostic rules from 47 to 62.
 
@@ -44,7 +67,7 @@ Two regression tests failed on the old code. The change passed the then-current 
 **Solution:** Vulneramigo offers two checks that can be used on their own or combined into one report.
 
 - **URL check (BETA, non-intrusive):** The user enters the URL of a site they manage or have permission to check, and Vulneramigo reviews its publicly visible settings: HTTPS and the HTTP-to-HTTPS redirect, HTTP security headers, and email / DNS settings (SPF, DMARC, MX, CAA). Results are grouped into confirmed items, recommended improvements, and items that could not be confirmed, with plain-language explanations and improvement hints.
-- **Version check:** The user selects PHP, Node.js, Oracle Java SE, or Next.js and enters the version. Vulneramigo checks it against the advisories it includes (62 rules as of December 2026; for Next.js, 26 GHSA advisories), based on official information, and shows related advisories, whether an update is needed, and where the official source can be found.
+- **Version check:** The user selects PHP, Node.js, Oracle Java SE, or Next.js and enters the version. Vulneramigo checks it against the advisories it includes (80 rules as of December 24, 2026, 35 of them for Next.js), based on official information, and shows related advisories, whether an update is needed, and where the official source can be found.
 
 The scope is stated explicitly. The URL check is a simple review of publicly visible settings: it does not scan the inside of a site, does not identify PHP, Node.js, Java, or Next.js versions from a URL, and does not guarantee the security of the whole site. The version check covers only the advisories included in the tool and the versions the user enters; it does not cover every vulnerability. When the information is not enough to reach a conclusion, or official sources disagree, the report says so rather than presenting the result as safe.
 
@@ -71,8 +94,9 @@ The scope is stated explicitly. The URL check is a simple review of publicly vis
 
 - **Development:** Released / maintained (BETA)
 - **Release:** Publicly available at https://vulneramigo.nortelia.co.jp/
-- **Latest update (2026-12-11):** December 2026 security update for PHP and Node.js, plus Next.js CVE metadata updates (see above)
-- **Previous update (2026-11-08):** Added Next.js to the version check, an additional notice based on Oracle's official Security Alert, and a "Support the Developer" link; refined the explanatory text on the check screen
+- **Latest update (2026-12-24):** Security update for PHP, Node.js, and Next.js, 62 → 80 rules (see above)
+- **Previous update (2026-12-11):** Security update for PHP and Node.js, plus Next.js CVE metadata updates (see above)
+- **Earlier update (2026-11-08):** Added Next.js to the version check, an additional notice based on Oracle's official Security Alert, and a "Support the Developer" link; refined the explanatory text on the check screen
 - **Pending:** formal PHP 8.6 support and a permanent fix for the Windows PHP Brotli judgment
 - **Under consideration (timing undecided):** More URL-check items, improved display of environment information, more efficient management of security-information updates
 

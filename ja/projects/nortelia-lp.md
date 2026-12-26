@@ -45,7 +45,7 @@ LP制作の担当範囲にはGA4・Google Search Consoleの設定・連携を含
 - About
 - Contact
 
-英語版では、Hit & Lock、RepoBD、BQmenu、Portion Weight Match、Pack Optimizer、Rescue Pet Cardを紹介しています。
+英語版では、Jimoto Wire、Hokkaidoku、Hit & Lock、Vulneramigo、RepoBD、BQmenu、Portion Weight Match、Pack Optimizer、Rescue Pet Cardを紹介しています。
 
 英語で利用可能なプロダクトと、日本語UIまたは日本市場向け運用のプロダクトを明示的に分け、海外提供済みと誤認されないようにしています。
 
@@ -53,7 +53,7 @@ LP制作の担当範囲にはGA4・Google Search Consoleの設定・連携を含
 
 BQmenu英語事例では、実際のホテルからの相談を起点に、単発の受託システムではなく、他ホテルにも展開可能なB2B SaaSとして設計した経緯を説明しています。
 
-BQmenuのゲスト画面は日英対応です。ただし管理画面の多言語化、PDF翻訳、海外展開まで完了したという意味ではありません。
+BQmenuのゲスト画面・ログイン画面・ホテル画面は日英対応です。ただし運営側の管理画面の多言語化、PDF翻訳、海外展開まで完了したという意味ではありません。
 
 ## Hit & LockとAI支援開発事例
 

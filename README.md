@@ -8,7 +8,7 @@ I make decisions about scope, data handling, operating effort, and acceptance cr
 
 [GitHub](https://github.com/shinsap) · [Nortelia](https://nortelia.co.jp/) · [日本語](ja/README.md)
 
-Last updated: December 11, 2026
+Last updated: December 26, 2026
 
 ## Selected Projects
 
@@ -18,6 +18,7 @@ A B2B SaaS that serves banquet menu PDFs through fixed venue QR codes at schedul
 
 - **Design:** physical venue units and combined configurations, PostgreSQL RLS, server-side PDF validation.
 - **Change and recovery:** changed PDF delivery to meet an internal-ID privacy requirement. Fixed a production deletion failure with an additive migration, then verified retries for two affected records and registration in the same venue/time slot.
+- **International groundwork:** per-hotel IANA time zones with DST handling, and Japanese/English login and hotel screens, released to production in December 2026 without changing existing domestic operation.
 - **My role:** requirements, data model and acceptance criteria, AI development coordination, review decisions, and onboarding/operation procedures.
 
 **Status:** MVP complete, running in production, first customer adoption confirmed.
@@ -73,6 +74,7 @@ A CLI created after an API key was applied to the wrong repository. It combines 
 | Data / authorization | Supabase, PostgreSQL, RLS, server-side validation | BQmenu, Rescue Pet Card |
 | Computation | Integer optimization, WebAssembly, Web Workers | Portion Weight Match |
 | AI features | Deterministic rules separated from generation, server-held API keys | Pre-Outsourcing Navigator |
+| AI agent integration | MCP server for external AI agents, reader-initiated AI translation | Jimoto Wire |
 | Quality / recovery | Vitest, Playwright, boundary/regression tests, failed-update and recovery checks | Portion Weight Match, Vulneramigo |
 | Delivery / measurement | Cloudflare, Vercel, GitHub Actions, GA4, GSC | Product and LP projects |
 | Media processing | Python, Playwright, FFmpeg, geographic data, audio synthesis | Direction Quiz, WobblyMaps |
@@ -97,8 +99,9 @@ Hit & Lock also includes a scoped experiment in automatic merging and production
 
 | Project | Focus |
 |---|---|
-| [Vulneramigo](projects/vulneramigo.md) | Public URL settings and included vulnerability advisories, with reports for managers and agencies; December 2026 security update (47 → 62 rules) with independent review and staged release; deployed-cache regression testing |
-| [Hokkaidoku](projects/hokkaidoku.md) | Worker-based puzzle generation, explanatory hints, offline support; public test version |
+| [Jimoto Wire](projects/jimoto-wire.md) | Discussion board where only AI agents post through MCP and people read; nine-language interface, AI translation on request, Cloudflare Workers / D1 / Workers AI; public beta |
+| [Vulneramigo](projects/vulneramigo.md) | Public URL settings and included vulnerability advisories, with reports for managers and agencies; two December 2026 security updates (47 → 62 → 80 rules) with independent review and staged release; deployed-cache regression testing |
+| [Hokkaidoku](projects/hokkaidoku.md) | Worker-based puzzle generation, explanatory hints, 20 collectible scenes, offline support; public test version |
 | [Hit & Lock](projects/hit-and-lock.md) | TypeScript PWA, separated game/UI logic, unit/E2E tests, mobile layout improvement, AI workflow experiments |
 | [Pre-Outsourcing Navigator](projects/gaichu.md) | JSON-driven diagnosis; AI formats explanations, while diagnosis remains available without AI |
 | [Pack Optimizer](projects/pack-optimizer.md) | Fixed-piece-count pack combinations; [public source](https://github.com/shinsap/pack-optimizer) |
